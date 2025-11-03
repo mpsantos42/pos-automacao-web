@@ -1,14 +1,18 @@
 const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
-  retries: {
-    openMode: 0,
-    runMode: 2
-  },
   e2e: {
-    reporter: 'cypress-mochawesome-reporter',
-    setupNodeEvents(on, config) {
-      require('cypress-mochawesome-reporter/plugin')(on);
+    baseUrl: "https://automationexercise.com",
+    video: false,
+    screenshotOnRunFailure: true,
+    reporter: "mochawesome",
+    reporterOptions: {
+      reportDir: "cypress/reports",
+      overwrite: false,
+      html: true,
+      json: true
     },
-  },
+    setupNodeEvents(on, config) {      
+    }
+  }
 });

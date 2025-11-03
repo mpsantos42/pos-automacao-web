@@ -1,36 +1,30 @@
-name: Web E2E Tests
+name: Cypress Tests
 
-on: 
-  workflow_dispatch:
+on: [push]
 
 jobs:
-  e2e-tests:
-
+  cypress-run:
     runs-on: ubuntu-latest
 
-    steps: 
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
 
-      # clone do projeto para a máquina
-      - uses: actions/checkout@v4
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-      # Conferir a versão instalada
-      - name: Node version
-        run: node --version
-
-      - name: Instalando dependências
+      - name: Instalar dependências
         run: npm install
 
-      - name: Executando os testes
-        run: npx cypress run
+      - name: Executar testes Cypress
+        run: npm run cy:run
 
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: relatorios
-          path: |
-            cypress/reports
-            cypress/screenshots
-            cypress/videos
+      - name: Gerar relatório Mochawesome
+        run: |
+          npm run report:merge
+          npm run report:generate
       
 
       

@@ -1,17 +1,22 @@
 {
   "name": "pgats-automacao-web",
   "version": "1.0.0",
+  "description": "PGATS - Marina",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "cypress run",
+    "report": "npx mochawesome-merge cypress/reports/*.json > report.json && npx marge report.json",
+    "cy:run": "cypress run --reporter mochawesome",
+    "report:merge": "npx mochawesome-merge cypress/reports/*.json > mochawesome.json",
+    "report:generate": "npx mochawesome-report-generator mochawesome.json"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Marina de Paula Santos",
   "license": "ISC",
-  "description": "",
   "devDependencies": {
-    "@faker-js/faker": "^9.9.0",
-    "cypress": "^13.7.3",
-    "cypress-mochawesome-reporter": "^4.0.2"
+    "@faker-js/faker": "^10.1.0",
+    "cypress": "^13.5.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^4.4.1",
+    "mochawesome-report-generator": "^6.3.0"
   }
 }

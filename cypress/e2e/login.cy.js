@@ -1,0 +1,45 @@
+describe('Test Case 2 - Login com e-mail e senha corretos', () => {
+  it('Deve fazer login com sucesso', () => {
+    cy.visit('/')
+    cy.contains('Signup / Login').click()
+    cy.contains('Login to your account').should('be.visible')
+    cy.get('input[data-qa="login-email"]').type('marinadepaula.santos@gmail.com')
+    cy.get('input[data-qa="login-password"]').type('Senha123!')
+    cy.get('button[data-qa="login-button"]').click()
+    cy.contains('Logged in as MRN', { timeout: 20000 }).should('be.visible')
+  })
+})
+
+describe('Test Case 3 - Login com e-mail e senha incorretos', () => {
+  it('Deve exibir erro ao digitar credenciais inválidas', () => {
+    cy.visit('/')
+    cy.contains('Signup / Login').click()
+    cy.contains('Login to your account').should('be.visible')
+    cy.get('input[data-qa="login-email"]').type('invalido@teste.com')
+    cy.get('input[data-qa="login-password"]').type('senhaerrada')
+    cy.get('button[data-qa="login-button"]').click()
+    cy.contains('Your email or password is incorrect!').should('be.visible')
+  })
+})
+
+describe('Test Case 4 - Logout do usuário', () => {
+  it('Deve realizar logout corretamente', () => {
+    cy.visit('/')
+    cy.contains('Signup / Login').click()
+    cy.get('input[data-qa="login-email"]').type('marinadepaula.santos@gmail.com')
+    cy.get('input[data-qa="login-password"]').type('Senha123!')
+    cy.get('button[data-qa="login-button"]').click()
+    cy.contains(/logged in/i, { timeout: 10000 }).should('be.visible')
+    cy.contains('Logout').click()
+    cy.url().should('include', '/login')
+    cy.visit('/')
+    cy.contains('Signup / Login').click()
+    cy.contains('Login to your account').should('be.visible')
+    cy.get('input[data-qa="login-email"]').type('marinadepaula.santos@gmail.com')
+    cy.get('input[data-qa="login-password"]').type('Senha123!')
+    cy.get('button[data-qa="login-button"]').click()
+    cy.contains('Logged in as MRN', { timeout: 20000 }).should('be.visible')
+    cy.contains('Delete Account').click()
+    cy.contains('Account Deleted!').should('be.visible')
+  })
+})

@@ -1,31 +1,8 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
-
-// cy.
-Cypress.Commands.add('navegarParaLogin', () => {
-  cy.get('a[href="/login"]').click()
+Cypress.Commands.add('loginRapido', (email, senha) => {
+  cy.visit('/')
+  cy.visit('/login') //aqui
+  cy.contains('Signup / Login').click()
+  cy.get('input[data-qa="login-email"]').type(email)
+  cy.get('input[data-qa="login-password"]').type(senha)
+  cy.get('button[data-qa="login-button"]').click()
 })
-

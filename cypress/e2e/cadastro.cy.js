@@ -1,0 +1,47 @@
+describe('Test Case 1 - Register User', () => {
+  it('Deve registrar novo usuário com sucesso', () => {
+    cy.visit('/')
+    cy.contains('Signup / Login').click()
+    cy.contains('New User Signup!').should('be.visible')
+    cy.get('input[data-qa="signup-name"]').type('MRN')
+    cy.get('input[data-qa="signup-email"]').type(`marinadepaula.santos@gmail.com`)
+    cy.get('button[data-qa="signup-button"]').click()
+
+    cy.contains('Enter Account Information').should('be.visible')
+    cy.get('#id_gender2').check()
+    cy.get('#password').type('Senha123!')
+    cy.get('#days').select('10')
+    cy.get('#months').select('May')
+    cy.get('#years').select('1991')
+    cy.get('#newsletter').check()
+    cy.get('#optin').check()
+
+    cy.get('#first_name').type('Marina')
+    cy.get('#last_name').type('Santos')
+    cy.get('#company').type('QA Solutions')
+    cy.get('#address1').type('Rua Teste 123')
+    cy.get('#address2').type('Apto 45')
+    cy.get('#country').select('Canada')
+    cy.get('#state').type('SP')
+    cy.get('#city').type('São Paulo')
+    cy.get('#zipcode').type('1234567')
+    cy.get('#mobile_number').type('11999999999')
+
+    cy.get('button[data-qa="create-account"]').click()
+    cy.contains('Account Created!').should('be.visible')
+    cy.get('a[data-qa="continue-button"]').click()
+    cy.contains('Logged in as').should('be.visible')
+  })
+})
+
+describe('Test Case 5 - Register User with existing email', () => {
+  it('Deve exibir mensagem de erro ao tentar registrar com e-mail existente', () => {
+    cy.visit('/')
+    cy.contains('Signup / Login').click()
+    cy.contains('New User Signup!').should('be.visible')
+    cy.get('input[data-qa="signup-name"]').type('MRN')
+    cy.get('input[data-qa="signup-email"]').type('marinadepaula.santos@gmail.com')
+    cy.get('button[data-qa="signup-button"]').click()
+    cy.contains(/email.*exist/i, { timeout: 10000 }).should('be.visible')
+  })
+})
